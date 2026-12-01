@@ -1,0 +1,367 @@
+TAP version 13
+# Subtest: SEC-01 security headers are sent and the server does not advertise Express
+not ok 1 - SEC-01 security headers are sent and the server does not advertise Express
+  ---
+  duration_ms: 341.156362
+  type: 'test'
+  location: '/home/claude/ledgerpro/api/test/security.test.js:69:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    null !== 'nosniff'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'nosniff'
+  actual: ~
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/claude/ledgerpro/api/test/security.test.js:71:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: SEC-02 CORS only allows the configured front-end origins
+not ok 2 - SEC-02 CORS only allows the configured front-end origins
+  ---
+  duration_ms: 7.740761
+  type: 'test'
+  location: '/home/claude/ledgerpro/api/test/security.test.js:77:1'
+  failureType: 'testCodeFailure'
+  error: 'evil origin was allowed (*)'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/home/claude/ledgerpro/api/test/security.test.js:80:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: SEC-03 a weak or missing JWT secret is refused in production
+not ok 3 - SEC-03 a weak or missing JWT secret is refused in production
+  ---
+  duration_ms: 0.405916
+  type: 'test'
+  location: '/home/claude/ledgerpro/api/test/security.test.js:85:1'
+  failureType: 'testCodeFailure'
+  error: 'src/config/security.js does not exist'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  operator: 'fail'
+  stack: |-
+    TestContext.<anonymous> (/home/claude/ledgerpro/api/test/security.test.js:87:69)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: SEC-04 NoSQL injection in login does not log anyone in
+ok 4 - SEC-04 NoSQL injection in login does not log anyone in
+  ---
+  duration_ms: 275.690809
+  type: 'test'
+  ...
+# Subtest: SEC-05 operator keys ($..., a.b) in request bodies and queries are rejected with 400
+not ok 5 - SEC-05 operator keys ($..., a.b) in request bodies and queries are rejected with 400
+  ---
+  duration_ms: 4.438655
+  type: 'test'
+  location: '/home/claude/ledgerpro/api/test/security.test.js:107:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    401 !== 400
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 400
+  actual: 401
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/claude/ledgerpro/api/test/security.test.js:109:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: SEC-06 registration ignores role and other privileged fields
+ok 6 - SEC-06 registration ignores role and other privileged fields
+  ---
+  duration_ms: 212.858357
+  type: 'test'
+  ...
+# (node:295) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: SEC-07 service updates ignore fields that are not editable
+ok 7 - SEC-07 service updates ignore fields that are not editable
+  ---
+  duration_ms: 11.609765
+  type: 'test'
+  ...
+# Subtest: SEC-08 availability update only accepts dayOfWeek, startTime and endTime
+not ok 8 - SEC-08 availability update only accepts dayOfWeek, startTime and endTime
+  ---
+  duration_ms: 15.609582
+  type: 'test'
+  location: '/home/claude/ledgerpro/api/test/security.test.js:132:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    client chose the document _id
+    
+    1 !== 0
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  actual: 1
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/claude/ledgerpro/api/test/security.test.js:139:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: SEC-09 tokens of deleted users stop working
+not ok 9 - SEC-09 tokens of deleted users stop working
+  ---
+  duration_ms: 8.307496
+  type: 'test'
+  location: '/home/claude/ledgerpro/api/test/security.test.js:144:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    200 !== 401
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 401
+  actual: 200
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/claude/ledgerpro/api/test/security.test.js:149:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: SEC-10 the role is read from the database, not trusted from an old token
+not ok 10 - SEC-10 the role is read from the database, not trusted from an old token
+  ---
+  duration_ms: 16.612988
+  type: 'test'
+  location: '/home/claude/ledgerpro/api/test/security.test.js:152:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    200 !== 403
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 403
+  actual: 200
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/claude/ledgerpro/api/test/security.test.js:154:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: SEC-11 unsigned (alg none) and wrongly signed tokens are rejected
+ok 11 - SEC-11 unsigned (alg none) and wrongly signed tokens are rejected
+  ---
+  duration_ms: 6.112618
+  type: 'test'
+  ...
+# Subtest: SEC-12 login takes about the same time for unknown emails (no user enumeration by timing)
+not ok 12 - SEC-12 login takes about the same time for unknown emails (no user enumeration by timing)
+  ---
+  duration_ms: 828.128983
+  type: 'test'
+  location: '/home/claude/ledgerpro/api/test/security.test.js:164:1'
+  failureType: 'testCodeFailure'
+  error: 'unknown email answered in 2 ms, known in 202 ms'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/home/claude/ledgerpro/api/test/security.test.js:176:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: SEC-13 passwords longer than 72 characters are refused (bcrypt would silently cut them)
+not ok 13 - SEC-13 passwords longer than 72 characters are refused (bcrypt would silently cut them)
+  ---
+  duration_ms: 202.90835
+  type: 'test'
+  location: '/home/claude/ledgerpro/api/test/security.test.js:179:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    201 !== 400
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 400
+  actual: 201
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/claude/ledgerpro/api/test/security.test.js:181:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: SEC-14 HTML in names and notes is removed before it is stored
+not ok 14 - SEC-14 HTML in names and notes is removed before it is stored
+  ---
+  duration_ms: 205.829011
+  type: 'test'
+  location: '/home/claude/ledgerpro/api/test/security.test.js:185:1'
+  failureType: 'testCodeFailure'
+  error: 'name stored as <script>alert(1)</script>Eve'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/home/claude/ledgerpro/api/test/security.test.js:188:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: SEC-15 errors do not leak internals or echo the request path
+not ok 15 - SEC-15 errors do not leak internals or echo the request path
+  ---
+  duration_ms: 5.058839
+  type: 'test'
+  location: '/home/claude/ledgerpro/api/test/security.test.js:194:1'
+  failureType: 'testCodeFailure'
+  error: 'the 404 message repeats the URL'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/home/claude/ledgerpro/api/test/security.test.js:200:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# PayloadTooLargeError: request entity too large
+#     at readStream (/home/claude/ledgerpro/api/node_modules/raw-body/index.js:163:17)
+#     at getRawBody (/home/claude/ledgerpro/api/node_modules/raw-body/index.js:116:12)
+#     at read (/home/claude/ledgerpro/api/node_modules/body-parser/lib/read.js:113:3)
+#     at jsonParser (/home/claude/ledgerpro/api/node_modules/body-parser/lib/types/json.js:60:5)
+#     at Layer.handleRequest (/home/claude/ledgerpro/api/node_modules/router/lib/layer.js:152:17)
+#     at trimPrefix (/home/claude/ledgerpro/api/node_modules/router/index.js:342:13)
+#     at /home/claude/ledgerpro/api/node_modules/router/index.js:297:9
+#     at processParams (/home/claude/ledgerpro/api/node_modules/router/index.js:582:12)
+#     at next (/home/claude/ledgerpro/api/node_modules/router/index.js:291:5)
+#     at cors (/home/claude/ledgerpro/api/node_modules/cors/lib/index.js:188:7) {
+#   expected: 20032,
+#   length: 20032,
+#   limit: 10240,
+#   type: 'entity.too.large'
+# }
+# Subtest: SEC-16 oversized request bodies are refused
+not ok 16 - SEC-16 oversized request bodies are refused
+  ---
+  duration_ms: 5.378406
+  type: 'test'
+  location: '/home/claude/ledgerpro/api/test/security.test.js:203:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    500 !== 413
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 413
+  actual: 500
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/claude/ledgerpro/api/test/security.test.js:205:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: SEC-17 customers cannot cancel completed or past bookings
+not ok 17 - SEC-17 customers cannot cancel completed or past bookings
+  ---
+  duration_ms: 7.481761
+  type: 'test'
+  location: '/home/claude/ledgerpro/api/test/security.test.js:209:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    200 !== 409
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 409
+  actual: 200
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/claude/ledgerpro/api/test/security.test.js:211:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: SEC-18 staff cannot read or change another staff member's booking (IDOR)
+ok 18 - SEC-18 staff cannot read or change another staff member's booking (IDOR)
+  ---
+  duration_ms: 18.759919
+  type: 'test'
+  ...
+# Subtest: SEC-19 customers cannot reach staff, admin or analytics routes
+ok 19 - SEC-19 customers cannot reach staff, admin or analytics routes
+  ---
+  duration_ms: 5.634171
+  type: 'test'
+  ...
+# Subtest: SEC-20 only admins can create staff accounts
+ok 20 - SEC-20 only admins can create staff accounts
+  ---
+  duration_ms: 207.847973
+  type: 'test'
+  ...
+# Subtest: SEC-21 repeated wrong passwords are rate limited
+not ok 21 - SEC-21 repeated wrong passwords are rate limited
+  ---
+  duration_ms: 9525.198543
+  type: 'test'
+  location: '/home/claude/ledgerpro/api/test/security.test.js:241:1'
+  failureType: 'testCodeFailure'
+  error: 'never got a 429 after 45 wrong passwords'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/home/claude/ledgerpro/api/test/security.test.js:247:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..21
+# tests 21
+# suites 0
+# pass 7
+# fail 14
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 12664.207137

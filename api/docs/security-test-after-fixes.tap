@@ -1,0 +1,221 @@
+TAP version 13
+# Subtest: summary: totals, cancellation rate, busiest day, top services
+ok 1 - summary: totals, cancellation rate, busiest day, top services
+  ---
+  duration_ms: 609.544313
+  type: 'test'
+  ...
+# Subtest: trends (day): counts per day and zero-filled gaps
+ok 2 - trends (day): counts per day and zero-filled gaps
+  ---
+  duration_ms: 56.560533
+  type: 'test'
+  ...
+# Subtest: trends (week): one Monday-based bucket
+ok 3 - trends (week): one Monday-based bucket
+  ---
+  duration_ms: 42.581339
+  type: 'test'
+  ...
+# Subtest: peak times: finds 10:00 as the busiest hour, uses office time zone
+ok 4 - peak times: finds 10:00 as the busiest hour, uses office time zone
+  ---
+  duration_ms: 14.259858
+  type: 'test'
+  ...
+# Subtest: staff utilization: booked minutes / working minutes
+ok 5 - staff utilization: booked minutes / working minutes
+  ---
+  duration_ms: 22.442843
+  type: 'test'
+  ...
+# Subtest: data ownership: staff only see their own numbers, admin sees all
+ok 6 - data ownership: staff only see their own numbers, admin sees all
+  ---
+  duration_ms: 53.592496
+  type: 'test'
+  ...
+# Subtest: access rules and validation
+ok 7 - access rules and validation
+  ---
+  duration_ms: 21.101675
+  type: 'test'
+  ...
+# Subtest: cache: MISS, then HIT, then MISS again after a booking changes, BYPASS on demand
+ok 8 - cache: MISS, then HIT, then MISS again after a booking changes, BYPASS on demand
+  ---
+  duration_ms: 61.680984
+  type: 'test'
+  ...
+# Subtest: indexes: admin and staff analytics are answered from an index (0 documents read)
+ok 9 - indexes: admin and staff analytics are answered from an index (0 documents read)
+  ---
+  duration_ms: 31.114805
+  type: 'test'
+  ...
+# Subtest: SEC-01 security headers are sent and the server does not advertise Express
+ok 10 - SEC-01 security headers are sent and the server does not advertise Express
+  ---
+  duration_ms: 517.377692
+  type: 'test'
+  ...
+# Subtest: SEC-24 API responses are marked no-store so browsers and proxies do not keep them
+ok 11 - SEC-24 API responses are marked no-store so browsers and proxies do not keep them
+  ---
+  duration_ms: 48.634262
+  type: 'test'
+  ...
+# Subtest: SEC-02 CORS only allows the configured front-end origins
+ok 12 - SEC-02 CORS only allows the configured front-end origins
+  ---
+  duration_ms: 30.913713
+  type: 'test'
+  ...
+# Subtest: SEC-03 a weak or missing JWT secret is refused in production
+ok 13 - SEC-03 a weak or missing JWT secret is refused in production
+  ---
+  duration_ms: 0.834295
+  type: 'test'
+  ...
+# Subtest: SEC-04 NoSQL injection in login does not log anyone in
+ok 14 - SEC-04 NoSQL injection in login does not log anyone in
+  ---
+  duration_ms: 45.118329
+  type: 'test'
+  ...
+# Subtest: SEC-05 operator keys ($..., a.b) in request bodies and queries are rejected with 400
+ok 15 - SEC-05 operator keys ($..., a.b) in request bodies and queries are rejected with 400
+  ---
+  duration_ms: 17.368081
+  type: 'test'
+  ...
+# SLOW REQUEST POST /api/auth/register 306ms
+# Subtest: SEC-06 registration ignores role and other privileged fields
+ok 16 - SEC-06 registration ignores role and other privileged fields
+  ---
+  duration_ms: 317.388606
+  type: 'test'
+  ...
+# (node:1081) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: SEC-07 service updates ignore fields that are not editable
+ok 17 - SEC-07 service updates ignore fields that are not editable
+  ---
+  duration_ms: 15.466387
+  type: 'test'
+  ...
+# Subtest: SEC-08 availability update only accepts dayOfWeek, startTime and endTime
+ok 18 - SEC-08 availability update only accepts dayOfWeek, startTime and endTime
+  ---
+  duration_ms: 19.509729
+  type: 'test'
+  ...
+# Subtest: SEC-09 tokens of deleted users stop working
+ok 19 - SEC-09 tokens of deleted users stop working
+  ---
+  duration_ms: 14.84024
+  type: 'test'
+  ...
+# Subtest: SEC-10 the role is read from the database, not trusted from an old token
+ok 20 - SEC-10 the role is read from the database, not trusted from an old token
+  ---
+  duration_ms: 5.751227
+  type: 'test'
+  ...
+# Subtest: SEC-11 unsigned (alg none) and wrongly signed tokens are rejected
+ok 21 - SEC-11 unsigned (alg none) and wrongly signed tokens are rejected
+  ---
+  duration_ms: 6.096115
+  type: 'test'
+  ...
+# SLOW REQUEST POST /api/auth/login 301ms
+# SLOW REQUEST POST /api/auth/login 324ms
+# Subtest: SEC-12 login takes about the same time for unknown emails (no user enumeration by timing)
+ok 22 - SEC-12 login takes about the same time for unknown emails (no user enumeration by timing)
+  ---
+  duration_ms: 2401.302942
+  type: 'test'
+  ...
+# Subtest: SEC-13 passwords longer than 72 characters are refused (bcrypt would silently cut them)
+ok 23 - SEC-13 passwords longer than 72 characters are refused (bcrypt would silently cut them)
+  ---
+  duration_ms: 4.371706
+  type: 'test'
+  ...
+# Subtest: SEC-14 HTML in names and notes is removed before it is stored
+ok 24 - SEC-14 HTML in names and notes is removed before it is stored
+  ---
+  duration_ms: 315.884322
+  type: 'test'
+  ...
+# Subtest: SEC-15 errors do not leak internals or echo the request path
+ok 25 - SEC-15 errors do not leak internals or echo the request path
+  ---
+  duration_ms: 20.178004
+  type: 'test'
+  ...
+# Subtest: SEC-16 oversized request bodies are refused
+ok 26 - SEC-16 oversized request bodies are refused
+  ---
+  duration_ms: 4.288041
+  type: 'test'
+  ...
+# Subtest: SEC-17 customers cannot cancel completed or past bookings
+ok 27 - SEC-17 customers cannot cancel completed or past bookings
+  ---
+  duration_ms: 12.217266
+  type: 'test'
+  ...
+# Subtest: SEC-18 staff cannot read or change another staff member's booking (IDOR)
+ok 28 - SEC-18 staff cannot read or change another staff member's booking (IDOR)
+  ---
+  duration_ms: 21.230611
+  type: 'test'
+  ...
+# Subtest: SEC-19 customers cannot reach staff, admin or analytics routes
+ok 29 - SEC-19 customers cannot reach staff, admin or analytics routes
+  ---
+  duration_ms: 13.099494
+  type: 'test'
+  ...
+# SLOW REQUEST POST /api/auth/staff 300ms
+# Subtest: SEC-20 only admins can create staff accounts
+ok 30 - SEC-20 only admins can create staff accounts
+  ---
+  duration_ms: 310.344557
+  type: 'test'
+  ...
+# Subtest: SEC-22 the demo seed (public passwords) refuses to run in production
+ok 31 - SEC-22 the demo seed (public passwords) refuses to run in production
+  ---
+  duration_ms: 36.013767
+  type: 'test'
+  ...
+# Subtest: SEC-23 health check reports database and cache state without secrets
+ok 32 - SEC-23 health check reports database and cache state without secrets
+  ---
+  duration_ms: 4.862186
+  type: 'test'
+  ...
+# SLOW REQUEST POST /api/auth/login 317ms
+# SLOW REQUEST POST /api/auth/login 301ms
+# SLOW REQUEST POST /api/auth/login 305ms
+# SLOW REQUEST POST /api/auth/login 303ms
+# SLOW REQUEST POST /api/auth/login 305ms
+# SLOW REQUEST POST /api/auth/login 301ms
+# SLOW REQUEST POST /api/auth/login 305ms
+# Subtest: SEC-21 repeated wrong passwords are rate limited
+ok 33 - SEC-21 repeated wrong passwords are rate limited
+  ---
+  duration_ms: 5161.637474
+  type: 'test'
+  ...
+1..33
+# tests 33
+# suites 0
+# pass 33
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 12241.829762
