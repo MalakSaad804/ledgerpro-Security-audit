@@ -1,0 +1,31 @@
+{
+  "name": "ledgerpro-api",
+  "version": "1.0.0",
+  "description": "Secure booking API for LedgerPro Accountants (MERN backend)",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "nodemon src/server.js",
+    "seed": "node scripts/seed.js",
+    "seed:demo": "node scripts/seed-demo-data.js",
+    "benchmark": "node scripts/benchmark.js",
+    "test": "node --test",
+    "create-admin": "node scripts/create-admin.js"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.8",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.5",
+    "helmet": "^8.3.0",
+    "ioredis": "^6.1.0",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^9.11.2",
+    "socket.io": "^4.8.4"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}
