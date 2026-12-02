@@ -1,0 +1,52 @@
+# Runs the whole system locally:  docker compose up --build
+# Needs a .env file next to this one (copy .env.example) with JWT_SECRET set.
+services:
+  mongo:
+    image: mongo:7
+    restart: unless-stopped
+    volumes: [mongo-data:/data/db]
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.runCommand({ping:1}).ok"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+
+  api:
+    build: ./api
+    restart: unless-stopped
+    depends_on:
+      mongo: { condition: service_healthy }
+      redis: { condition: service_started }
+    environment:
+      NODE_ENV: production
+      PORT: 5000
+      MONGO_URI: mongodb://mongo:27017/ledgerpro
+      REDIS_URL: redis://redis:6379
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in .env (at least 32 random characters)}
+      CLIENT_ORIGIN: http://localhost:5173,http://localhost:5174
+      BUSINESS_TZ_OFFSET_MIN: "300"
+    ports: ["5000:5000"]
+
+  dashboard:
+    build:
+      context: ./dashboard
+      args:
+        VITE_API_URL: http://localhost:5000/api
+        VITE_SOCKET_URL: http://localhost:5000
+    depends_on: [api]
+    ports: ["5174:8080"]
+
+  client:
+    build:
+      context: ./client
+      args:
+        VITE_API_URL: http://localhost:5000/api
+    depends_on: [api]
+    ports: ["5173:8080"]
+
+volumes:
+  mongo-data:

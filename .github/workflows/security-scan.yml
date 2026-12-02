@@ -1,0 +1,35 @@
+name: Security scan
+
+# Weekly (and on demand): audit dependencies and run an OWASP ZAP baseline scan on the LIVE API.
+on:
+  schedule:
+    - cron: "0 3 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        app: [api, dashboard, client]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm audit --omit=dev --audit-level=moderate
+        working-directory: ${{ matrix.app }}
+
+  zap-baseline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: OWASP ZAP baseline scan (passive, safe for a live site)
+        uses: zaproxy/action-baseline@v0.14.0
+        with:
+          target: ${{ vars.API_URL }}/health
+          allow_issue_writing: false
+          fail_action: false
