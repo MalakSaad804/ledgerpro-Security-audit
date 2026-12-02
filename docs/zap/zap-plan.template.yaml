@@ -1,0 +1,43 @@
+env:
+  contexts:
+    - name: ledgerpro-api
+      urls: ["http://127.0.0.1:5000"]
+      includePaths: ["http://127.0.0.1:5000/api/.*"]
+  parameters:
+    failOnError: false
+    progressToConsole: true
+jobs:
+  - type: replacer
+    rules:
+      - description: admin token
+        matchType: req_header
+        matchString: Authorization
+        matchRegex: false
+        replacementString: "Bearer <ADMIN_TOKEN>"
+  - type: requestor
+    requests:
+      - {url: "http://127.0.0.1:5000/api/health", method: GET}
+      - {url: "http://127.0.0.1:5000/api/services", method: GET}
+      - {url: "http://127.0.0.1:5000/api/services/6b06c20536ac2cf65ecd9df7/slots?date=2026-11-30", method: GET}
+      - {url: "http://127.0.0.1:5000/api/auth/me", method: GET}
+      - {url: "http://127.0.0.1:5000/api/analytics/summary", method: GET}
+      - {url: "http://127.0.0.1:5000/api/analytics/trends?interval=day", method: GET}
+      - {url: "http://127.0.0.1:5000/api/analytics/peak-times", method: GET}
+      - {url: "http://127.0.0.1:5000/api/analytics/staff-utilization", method: GET}
+      - {url: "http://127.0.0.1:5000/api/staff/bookings?status=confirmed&limit=5", method: GET}
+      - {url: "http://127.0.0.1:5000/api/staff/bookings/6b06c2064662f5c910bfec0d", method: GET}
+      - {url: "http://127.0.0.1:5000/api/staff/bookings/6b06c2064662f5c910bfec0d/slots?date=2026-11-30", method: GET}
+      - {url: "http://127.0.0.1:5000/api/auth/login", method: POST, headers: ["Content-Type: application/json"], data: '{"email":"admin@ledgerpro.com","password":"wrong-password"}'}
+      - {url: "http://127.0.0.1:5000/api/auth/register", method: POST, headers: ["Content-Type: application/json"], data: '{"name":"Zap Tester","email":"zap@example.com","password":"zap-password-123"}'}
+      - {url: "http://127.0.0.1:5000/api/staff/bookings/6b06c2064662f5c910bfec0d", method: PATCH, headers: ["Content-Type: application/json"], data: '{"staffNotes":"zap note"}'}
+  - type: passiveScan-wait
+    parameters: {maxDuration: 1}
+  - type: activeScan
+    parameters:
+      context: ledgerpro-api
+      maxScanDurationInMins: 2
+      maxRuleDurationInMins: 1
+  - type: report
+    parameters: {template: traditional-json, reportDir: /tmp/zap-out, reportFile: zap-report, reportTitle: LedgerPro API scan}
+  - type: report
+    parameters: {template: traditional-html, reportDir: /tmp/zap-out, reportFile: zap-report, reportTitle: LedgerPro API scan}
