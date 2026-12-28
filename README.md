@@ -2,8 +2,16 @@
 
 LedgerPro lets the clients of **LedgerPro Accountants** book tax consultations and audit reviews online, and lets the accountants manage their appointments. It replaces a spreadsheet-based scheduling process.
 
-**Live system:** customer website `<paste address>` | staff dashboard `<paste address>` | API health `<paste address>/api/health`
-(Addresses are filled in after the first deployment, see `docs/HANDOVER.md`.)
+## Live system
+
+| What | Address |
+|------|---------|
+| Customer website | <https://YOUR-CLIENT.onrender.com> |
+| Staff dashboard | <https://YOUR-DASHBOARD.onrender.com> |
+| API health check | <https://YOUR-API.onrender.com/api/health> |
+| Pipeline runs | <https://github.com/MalakSaad804/ledgerpro-Security-audit/actions> |
+
+(The free Render server sleeps after 15 minutes without visitors; the first page can take up to a minute to load.)
 
 ## What it does
 
@@ -54,7 +62,19 @@ cd dashboard && npm test      # 11 tests
 
 ## CI/CD
 
-`.github/workflows/ci-cd.yml` runs on every push and pull request: API tests with real MongoDB and Redis, dependency audit, dashboard tests and build, customer site build, Docker image builds. On a push to `main`, when all of that passed, it deploys to Render and then runs `scripts/smoke-test.js` against the live system, so a broken release turns the run red. A weekly workflow audits dependencies and runs an OWASP ZAP baseline scan. Details and the one-time set-up: `docs/HANDOVER.md`, section 6.
+[![CI/CD](https://github.com/MalakSaad804/ledgerpro-Security-audit/actions/workflows/ci-cd.yml/badge.svg)](https://github.com/MalakSaad804/ledgerpro-Security-audit/actions/workflows/ci-cd.yml)
+
+The pipeline file is [`.github/workflows/ci-cd.yml`](.github/workflows/ci-cd.yml). A copy of the complete file is in [`docs/ci-cd.workflow.yml`](docs/ci-cd.workflow.yml). Live runs: [GitHub Actions](https://github.com/MalakSaad804/ledgerpro-Security-audit/actions).
+
+| Job | When | What |
+|-----|------|------|
+| `api` | every push and pull request | real MongoDB and Redis, dependency audit, 33 tests (security and analytics) |
+| `dashboard` | every push and pull request | audit, 11 tests, build |
+| `client` | every push and pull request | audit, build |
+| `docker` | after the jobs above | builds the three Docker images |
+| `deploy` | **push to `main` only**, after everything above passed | triggers the Render deployments, waits for the API, then runs `scripts/smoke-test.js` on the live system |
+
+A failing test or a high security advisory stops the run, so a broken version is never deployed. A second workflow, `security-scan.yml`, audits dependencies and runs an OWASP ZAP baseline scan every week. Set-up of the deploy hooks: `docs/HANDOVER.md`, section 6.
 
 ## Security
 
@@ -70,6 +90,7 @@ Analytics queries were profiled with the MongoDB profiler and `explain`; indexes
 |----------|-----|
 | `docs/HANDOVER.md` | The client: set-up, settings, deployment, maintenance, troubleshooting |
 | `docs/SECURITY_REPORT.md` | Findings, fixes, tests, dependency audit and ZAP results |
+| `docs/ci-cd.workflow.yml` | Complete copy of the CI/CD pipeline file |
 | `docs/zap/` | ZAP reports and scan plan |
 | `api/README.md` | API reference, decisions, performance findings |
 | `dashboard/README.md`, `client/README.md` | The two web apps |
@@ -80,7 +101,7 @@ Analytics queries were profiled with the MongoDB profiler and `explain`; indexes
 api/                 backend (src, scripts, test, docs, Dockerfile)
 dashboard/           staff dashboard
 client/              customer website
-docs/                handover, security report, ZAP reports
+docs/                handover, security report, ZAP reports, copy of the pipeline file
 scripts/             smoke-test.js (live check), admin-cli.js (add services, staff, hours)
 .github/             CI/CD workflows, Dependabot
 render.yaml          Render blueprint (free plan)
